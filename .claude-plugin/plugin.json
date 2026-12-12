@@ -1,0 +1,26 @@
+{
+  "name": "mydev-ops",
+  "description": "Stage 6 of MyDev Studio: Calm Solo Ops, Contain-First Incident Triage, Blameless Postmortem, Grouped Dependency & Cost Hygiene, Feedback/Retention Triage, and Build-Measure-Learn Loop (PERSIST / ITERATE / PIVOT / Graceful SUNSET).",
+  "version": "1.0.0",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mydev-studio",
+    "solo-developer",
+    "sre",
+    "incident-response",
+    "postmortem",
+    "maintenance",
+    "renovate",
+    "dependabot",
+    "retention",
+    "build-measure-learn",
+    "sentry-mcp",
+    "posthog-mcp"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}

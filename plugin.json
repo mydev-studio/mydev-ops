@@ -1,0 +1,20 @@
+{
+  "name": "mydev-ops",
+  "displayName": "MyDev Ops",
+  "version": "1.0.0",
+  "description": "Stage 6 of MyDev Studio: Calm Solo Production Operations, Contain-First Incident Triage & Blameless 5-Whys Postmortem, Grouped Weekly Dependency & Cost/Backup Hygiene, Anti-Vanity Feedback & Retention Triage, and Build-Measure-Learn Loop (PERSIST / ITERATE back to mydev-plan Delta Spec / PIVOT / Graceful SUNSET) — saving ops records to docs/06-ops/<slug>/.",
+  "author": {
+    "name": "MyDev Studio",
+    "url": "https://github.com/mydev-studio"
+  },
+  "homepage": "https://github.com/mydev-studio/mydev-ops",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mydev-studio/mydev-ops.git"
+  },
+  "suggestedPrompts": [
+    "Siapkan OPS_PLAYBOOK.md (alert routing anti-fatigue, Renovate/Dependabot grouped weekly, jadwal backup restore) dari docs/05-deploy/<slug>/",
+    "Tangani insiden produksi ini dengan protokol Contain-Before-Investigate lalu susun blameless 5-Whys postmortem di docs/06-ops/<slug>/incidents/",
+    "Lakukan review 30/60/90 hari (uptime, biaya bulanan vs budget, retention/churn vs PRD Success Metrics) dan putuskan PERSIST / ITERATE (Delta Spec ke mydev-plan) / PIVOT / SUNSET"
+  ]
+}
