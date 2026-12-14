@@ -53,4 +53,6 @@ Then route to the mode matching the user's request (or run Mode A + Mode C seque
    ```bash
    python <plugin-dir>/scripts/validate_ops.py <workspace-root>/docs/06-ops/<slug>
    ```
-   Fix any violation until exit code `0` (`PASS`), then present the strategic verdict to the user via `ask_question`.
+   Fix any violation until exit code `0` (`PASS`), then present the strategic verdict to the user via `ask_question`:
+   - If verdict is **`ITERATE`** and `mydev-plan` is detected (`companions.mydev_plan.installed`) → offer to immediately launch **`mydev-plan` (`plan-orchestrator` + `delta-spec`)** seeded with `docs/06-ops/<slug>/NEXT_CYCLE.md`.
+   - If verdict is **`PIVOT`** and `mybiz-research` is detected (`companions.mybiz_research.installed`) → offer to immediately launch **`mybiz-research` (`research-orchestrator` / `jobs-to-be-done` / `mom-test`)** to validate the new pivot hypothesis before re-planning.

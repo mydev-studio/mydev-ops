@@ -28,7 +28,7 @@ Forces honest, periodic reality checks so solo developers double down on what wo
 
 3. **`PIVOT` *(Problem/Segment Mismatch)*:**
    - Core loop fails to retain users despite clean UX, but feedback/behavior reveals an adjacent acute problem worth validating.
-   - Action: Document the invalidated assumption and hand a fresh hypothesis back to `mybiz-research` / `mydev-plan`.
+   - Action: Document the invalidated assumption and new hypothesis; if `mybiz-research` is installed (per `notes/00-ops-scan.md`), explicitly queue **`mybiz-research` (`research-orchestrator` / `jobs-to-be-done` / `mom-test`)** as the immediate next invocation before returning to `mydev-plan`.
 
 4. **`SUNSET` *(NIST Graceful Disposition)*:**
    - Zero sustained traction after honest iteration, negative ROI/burn, or solved one-off client/personal need.

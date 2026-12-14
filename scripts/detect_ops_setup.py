@@ -36,10 +36,12 @@ def _read_text_safe(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 
-def detect_ops_setup(workspace: Path) -> dict[str, Any]:
+def detect_ops_setup(workspace: Path, home_dir: Path | None = None) -> dict[str, Any]:
     root = workspace.resolve()
     if not root.exists() or not root.is_dir():
         raise FileNotFoundError(f"Workspace path does not exist or is not a directory: {root}")
+
+    home = (home_dir or Path.home()).resolve()
 
     dep_bots = [
         {"file": rel, "tool": label}
@@ -98,6 +100,21 @@ def detect_ops_setup(workspace: Path) -> dict[str, Any]:
         for pm in sorted(ops_root.glob("*/incidents/POSTMORTEM-*.md")):
             postmortems.append(pm.relative_to(root).as_posix())
 
+    companions: dict[str, dict[str, Any]] = {}
+    for key, plugin_name in (("mybiz_research", "mybiz-research"), ("mydev_plan", "mydev-plan")):
+        found_path: Path | None = None
+        for cand in (
+            root / ".agents" / "plugins" / plugin_name,
+            home / ".gemini" / "config" / "plugins" / plugin_name,
+        ):
+            if cand.is_dir() and ((cand / "plugin.json").is_file() or (cand / ".claude-plugin" / "plugin.json").is_file()):
+                found_path = cand
+                break
+        companions[key] = {
+            "installed": found_path is not None,
+            "path": str(found_path) if found_path else None,
+        }
+
     return {
         "workspace": str(root),
         "dependency_bots": dep_bots,
@@ -105,6 +122,7 @@ def detect_ops_setup(workspace: Path) -> dict[str, Any]:
         "upstream_stage5_deploys": stage5_deploys,
         "baseline_stage1_prds": stage1_prds,
         "existing_postmortems": postmortems,
+        "companions": companions,
     }
 
 
@@ -120,6 +138,13 @@ def format_markdown(data: dict[str, Any]) -> str:
         + (", ".join(f"`{p}`" for p in data["baseline_stage1_prds"]) or "None"),
         f"- **Recorded Incident Postmortems:** `{len(data['existing_postmortems'])}`",
     ]
+    comps = data.get("companions", {})
+    lines.append(
+        f"- **Companion `mydev-plan` Installed:** `{'yes' if comps.get('mydev_plan', {}).get('installed') else 'no'}`"
+    )
+    lines.append(
+        f"- **Companion `mybiz-research` Installed:** `{'yes' if comps.get('mybiz_research', {}).get('installed') else 'no'}`"
+    )
     lines.append("\n## Upstream Stage 5 Releases (`docs/05-deploy/`)")
     if not data["upstream_stage5_deploys"]:
         lines.append("- None detected")
@@ -134,11 +159,15 @@ def format_markdown(data: dict[str, Any]) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Detect ops automation, telemetry SDKs, and Stage 5 handoffs.")
     parser.add_argument("path", nargs="?", default=".", help="Workspace root directory (default: .)")
+    parser.add_argument("--home", default=None, help="Optional home directory override")
     parser.add_argument("--format", choices=("markdown", "json"), default="markdown", help="Output format")
     args = parser.parse_args(argv)
 
     try:
-        result = detect_ops_setup(Path(args.path))
+        result = detect_ops_setup(
+            Path(args.path),
+            home_dir=Path(args.home) if args.home else None,
+        )
     except FileNotFoundError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

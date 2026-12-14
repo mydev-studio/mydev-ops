@@ -88,6 +88,22 @@ class TestDetectOpsSetup(unittest.TestCase):
             self.assertEqual(res["upstream_stage5_deploys"][0]["release_status"], "LIVE_VERIFIED")
             self.assertIn("Renovate", format_markdown(res))
 
+    def test_detects_companion_mydev_plan_and_mybiz_research(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_ws, tempfile.TemporaryDirectory() as tmp_home:
+            ws = Path(tmp_ws)
+            home = Path(tmp_home)
+            for pname in ("mydev-plan", "mybiz-research"):
+                pdir = home / ".gemini" / "config" / "plugins" / pname
+                pdir.mkdir(parents=True)
+                (pdir / "plugin.json").write_text(f'{{"name":"{pname}"}}', encoding="utf-8")
+
+            res = detect_ops_setup(ws, home_dir=home)
+            self.assertTrue(res["companions"]["mydev_plan"]["installed"])
+            self.assertTrue(res["companions"]["mybiz_research"]["installed"])
+            md = format_markdown(res)
+            self.assertIn("Companion `mydev-plan` Installed:** `yes`", md)
+            self.assertIn("Companion `mybiz-research` Installed:** `yes`", md)
+
 
 class TestValidateOps(unittest.TestCase):
     def test_valid_iterate_closed_loop_passes(self) -> None:
