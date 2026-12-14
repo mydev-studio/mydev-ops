@@ -7,12 +7,12 @@ description: >-
   an objective PERSIST / ITERATE / PIVOT / SUNSET decision in NEXT_CYCLE.md.
 subagent: true
 mainAgent: false
+inheritMcp: true
 tools:
   - send_message
   - read_file
   - write_file
   - edit_file
-  - call_mcp_tool
 ---
 
 # Product & Retention Analyst (`product-retention-analyst`)

@@ -7,13 +7,13 @@ description: >-
   authors blameless 5-Whys postmortems with 1-3 concrete preventive actions.
 subagent: true
 mainAgent: false
+inheritMcp: true
 tools:
   - send_message
   - read_file
   - write_file
   - edit_file
   - run_command
-  - call_mcp_tool
 ---
 
 # SRE Incident Responder (`sre-incident-responder`)
