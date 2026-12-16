@@ -17,14 +17,14 @@
     $PluginName = "mydev-ops"
 
     if ($Help) {
-        Write-Host "MyDev Ops — Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
+        Write-Host "MyDev Ops - Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
         Write-Host "Usage: irm https://raw.githubusercontent.com/mydev-studio/mydev-ops/main/install.ps1 | iex"
         return
     }
 
     try { Clear-Host } catch {}
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "            MyDev Ops — Universal Installer" -ForegroundColor Cyan
+    Write-Host "            MyDev Ops - Universal Installer" -ForegroundColor Cyan
     Write-Host "                  Part of MyDev Studio" -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
     Write-Host "Stage 6: Calm Solo Ops, Incident Triage, Maintenance & Iteration Loop.`n" -ForegroundColor Gray
